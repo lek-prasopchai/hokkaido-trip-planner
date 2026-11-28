@@ -394,7 +394,8 @@ window.PLACES = [
   "mapcode": "9 454 742*66",
   "mcLL": "43.050763,141.285857",
   "rv": 710,
-  "gr": 4.4
+  "gr": 4.4,
+  "icon": "mountain-snow"
  },
  {
   "id": 8,
@@ -2227,7 +2228,8 @@ window.PLACES = [
   "mapcode": "86 041 583*01",
   "mcLL": "41.766307,140.716844",
   "rv": 17000,
-  "gr": 4.2
+  "gr": 4.2,
+  "icon": "store"
  },
  {
   "id": 41,
@@ -2394,7 +2396,8 @@ window.PLACES = [
   "mapcode": "86 040 418*46",
   "mcLL": "41.764723,140.712741",
   "rv": 4000,
-  "gr": 4.4
+  "gr": 4.4,
+  "icon": "landmark"
  },
  {
   "id": 44,
@@ -2671,7 +2674,8 @@ window.PLACES = [
   "mapcode": "79 498 693*20",
   "mcLL": "43.809,142.397",
   "rv": 3200,
-  "gr": 4.2
+  "gr": 4.2,
+  "icon": "factory"
  },
  {
   "id": 49,
@@ -3250,7 +3254,8 @@ window.PLACES = [
   "mcLL": "43.41888,142.42659",
   "rv": 9700,
   "gr": 4.4,
-  "hyaku": 2026
+  "hyaku": 2026,
+  "icon": "flower"
  },
  {
   "id": 59,
@@ -3574,7 +3579,8 @@ window.PLACES = [
   "ref": "https://www.visit-hokkaido.jp/spa/spot/detail_10609.html",
   "url": "https://www.visit-hokkaido.jp/spa/spot/detail_10609.html",
   "mapcode": "369 636 612*22",
-  "mcLL": "42.93334,143.29943"
+  "mcLL": "42.93334,143.29943",
+  "icon": "bath"
  },
  {
   "id": 65,
@@ -15661,7 +15667,8 @@ window.PLACES = [
   "mapcode": "398 174 592*64",
   "mcLL": "42.79947,140.702608",
   "rv": 6100,
-  "gr": 3.9
+  "gr": 3.9,
+  "icon": "store"
  },
  {
   "hub": "toya",
@@ -15723,7 +15730,8 @@ window.PLACES = [
   "mapcode": "321 879 392*62",
   "mcLL": "42.664489,140.821991",
   "rv": 3000,
-  "gr": 3.6
+  "gr": 3.6,
+  "icon": "store"
  },
  {
   "hub": "biei",
@@ -20471,7 +20479,8 @@ window.PLACES = [
   "mapcode": "493 543 160*03",
   "mcLL": "43.15395,141.0242",
   "rv": 730,
-  "gr": 4.1
+  "gr": 4.1,
+  "icon": "wine"
  },
  {
   "hub": "otaru",
@@ -26052,7 +26061,8 @@ window.PLACES = [
   "mapcode": "9 322 461*61",
   "mcLL": "43.00665,141.43282",
   "rv": 39,
-  "gr": 3.6
+  "gr": 3.6,
+  "icon": "factory"
  },
  {
   "id": 444,
@@ -29431,7 +29441,8 @@ window.PLACES = [
   "mapcode": "9 492 168*12",
   "mcLL": "43.054,141.35146",
   "rv": 370,
-  "gr": 4.6
+  "gr": 4.6,
+  "icon": "fish"
  },
  {
   "id": 521,
@@ -29583,7 +29594,8 @@ window.PLACES = [
   "mapcode": "9 522 350*64",
   "mcLL": "43.06388,141.35199",
   "rv": 720,
-  "gr": 4.2
+  "gr": 4.2,
+  "icon": "fish"
  },
  {
   "id": 525,
@@ -30098,7 +30110,8 @@ window.PLACES = [
   "mapcode": "9 522 505*05",
   "mcLL": "43.06531,141.3533",
   "rv": 300,
-  "gr": 4.1
+  "gr": 4.1,
+  "icon": "fish"
  },
  {
   "id": 538,
@@ -31455,7 +31468,8 @@ window.PLACES = [
   "mapcode": "164 719 501*33",
   "mcLL": "43.19878,140.99391",
   "rv": 3200,
-  "gr": 4.2
+  "gr": 4.2,
+  "icon": "fish"
  },
  {
   "id": 570,
@@ -31796,7 +31810,8 @@ window.PLACES = [
   "mapcode": "164 719 501*33",
   "mcLL": "43.19878,140.99391",
   "rv": 2400,
-  "gr": 4.1
+  "gr": 4.1,
+  "icon": "fish"
  },
  {
   "id": 578,
@@ -32284,7 +32299,8 @@ window.PLACES = [
   "mapcode": "493 690 259*53",
   "mcLL": "43.19635,141.00159",
   "rv": 390,
-  "gr": 4.8
+  "gr": 4.8,
+  "icon": "cake-slice"
  },
  {
   "id": 589,
@@ -33072,7 +33088,8 @@ window.PLACES = [
   "mapcode": "164 599 705*21",
   "mcLL": "43.16736,140.9922",
   "rv": 16,
-  "gr": 4.4
+  "gr": 4.4,
+  "icon": "factory"
  },
  {
   "id": 606,
@@ -38318,7 +38335,8 @@ window.PLACES = [
   "mapcode": "349 792 328*53",
   "mcLL": "43.55526,142.47894",
   "rv": 44,
-  "gr": 4.6
+  "gr": 4.6,
+  "icon": "coffee"
  },
  {
   "id": 731,
@@ -38524,7 +38542,8 @@ window.PLACES = [
   "mapcode": "349 642 294*04",
   "mcLL": "43.5134,142.47796",
   "rv": 1200,
-  "gr": 4.4
+  "gr": 4.4,
+  "icon": "cake-slice"
  },
  {
   "id": 736,
@@ -39445,7 +39464,8 @@ window.PLACES = [
   "mapcode": "79 344 183*40",
   "mcLL": "43.76262,142.36385",
   "rv": 150,
-  "gr": 3.9
+  "gr": 3.9,
+  "icon": "beer"
  },
  {
   "id": 757,
@@ -40101,7 +40121,7 @@ window.PLACES = [
   "mcLL": "43.76955,142.35866",
   "rv": 6,
   "gr": 4,
-  "icon": "beer"
+  "icon": "utensils"
  },
  {
   "id": 772,
@@ -41587,7 +41607,8 @@ window.PLACES = [
   "mapcode": "79 373 777*86",
   "mcLL": "43.77609,142.362",
   "rv": 590,
-  "gr": 4.1
+  "gr": 4.1,
+  "icon": "cake-slice"
  },
  {
   "id": 812,
@@ -42053,7 +42074,8 @@ window.PLACES = [
   "mapcode": "79 343 822*41",
   "mcLL": "43.76844,142.35803",
   "rv": 470,
-  "gr": 4.1
+  "gr": 4.1,
+  "icon": "beef"
  },
  {
   "id": 825,
@@ -43692,7 +43714,8 @@ window.PLACES = [
   "mapcode": "86 547 844*08",
   "mcLL": "41.91045,140.68095",
   "rv": 350,
-  "gr": 3.8
+  "gr": 3.8,
+  "icon": "wine"
  },
  {
   "id": 864,
@@ -45147,7 +45170,8 @@ window.PLACES = [
   "mapcode": "124 624 820*32",
   "mcLL": "42.92692,143.19898",
   "rv": 420,
-  "gr": 4
+  "gr": 4,
+  "icon": "coffee"
  },
  {
   "id": 895,
@@ -47239,7 +47263,8 @@ window.PLACES = [
   "mapcode": "149 195 404*38",
   "mcLL": "42.97306,144.37499",
   "rv": 330,
-  "gr": 3.7
+  "gr": 3.7,
+  "icon": "mountain-snow"
  },
  {
   "id": 942,
@@ -47785,7 +47810,8 @@ window.PLACES = [
   "mapcode": "739 342 730*42",
   "mcLL": "43.43439,144.09896",
   "rv": 300,
-  "gr": 4.2
+  "gr": 4.2,
+  "icon": "party-popper"
  },
  {
   "id": 953,
@@ -49890,7 +49916,8 @@ window.PLACES = [
   "mapcode": "894 824 663*17",
   "mcLL": "44.06698,144.98861",
   "rv": 1100,
-  "gr": 4.3
+  "gr": 4.3,
+  "icon": "fish"
  },
  {
   "id": 999,
@@ -50578,7 +50605,8 @@ window.PLACES = [
   "mapcode": "801 585 104*01",
   "mcLL": "44.3283,143.37504",
   "rv": 860,
-  "gr": 4.2
+  "gr": 4.2,
+  "icon": "landmark"
  },
  {
   "id": 1014,

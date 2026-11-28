@@ -33,6 +33,7 @@ function placeIcon(p) {
   if (/ทำของ/.test(t)) return "palette";
   if (/^(ช้อปปิ้ง|ตลาด)/.test(t)) return "store";
   if (/^(ศาลเจ้า|วัด)/.test(t)) return "torii";
+  if (/^สวน \/ (ดอกไม้|ซากุระ)/.test(t)) return "flower";
   if (/^ล่องเรือ/.test(t) && k !== "animals") return "ship";
   if (k === "food") {
     if (/^โรงงาน/.test(t)) return "factory";
