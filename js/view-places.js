@@ -36,7 +36,7 @@ const FT = { eat: "ร้านอาหารทั้งหมด", hyaku: "�
 // แถวในกล่องตัวกรอง: หัวข้อ (คอลัมน์ซ้าย) + ปุ่ม (คอลัมน์ขวา)
 const fRow = (label, items) => `<span class="f-l">${label}</span><div class="f-c" role="group" aria-label="${label}">${items.map(([k, v]) => `<button class="chip fchip" data-ft="${k}" aria-pressed="${!!PlacesView.f[k]}">${v || FT[k]}</button>`).join("")}</div>`;
 const PlacesView = {
-  M: null, lim: 30, f: { region: "", tag: "", rvOff: "", q: "", season: "trip", transit: false, free: false, inplan: false, wish: false, evening: false, eat: false, hyaku: false, sort: "rv" },
+  M: null, lim: 30, f: { region: "", tag: "", kind: "", rvOff: "", q: "", season: "trip", transit: false, free: false, inplan: false, wish: false, evening: false, eat: false, hyaku: false, sort: "rv" },
   F0: { region: "", tag: "", kind: "", rvOff: "", season: "trip", transit: false, free: false, inplan: false, wish: false, evening: false, eat: false, hyaku: false, sort: "rv" },
 
   // มุมมองแผนที่ตอนนี้ (ยังไม่วาดหมุด/พับอยู่ = null → ซูมให้เห็นผลทั้งหมด)
