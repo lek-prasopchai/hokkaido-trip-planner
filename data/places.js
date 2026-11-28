@@ -507,7 +507,8 @@ window.PLACES = [
   "mapcode": "9 554 261*16",
   "mcLL": "43.071408,141.368996",
   "rv": 19000,
-  "gr": 4.3
+  "gr": 4.3,
+  "icon": "beer"
  },
  {
   "id": 10,
@@ -1410,7 +1411,8 @@ window.PLACES = [
   "mapcode": "398 321 104*13",
   "mcLL": "42.83677,140.67544",
   "rv": 3900,
-  "gr": 4.2
+  "gr": 4.2,
+  "icon": "cake-slice"
  },
  {
   "id": 26,
@@ -12486,7 +12488,8 @@ window.PLACES = [
   "addrJa": "函館市大町1-12",
   "phone": "0138-22-1211",
   "mapcode": "86 040 767*25",
-  "mcLL": "41.768028,140.709444"
+  "mcLL": "41.768028,140.709444",
+  "icon": "landmark"
  },
  {
   "hub": "hakodate",
@@ -16180,7 +16183,8 @@ window.PLACES = [
   "mapcode": "321 518 487*14",
   "mcLL": "42.56543,140.81521",
   "rv": 2500,
-  "gr": 3.9
+  "gr": 3.9,
+  "icon": "cake-slice"
  },
  {
   "id": 284,
@@ -16264,7 +16268,8 @@ window.PLACES = [
   "mcLL": "43.41777,142.42687",
   "rv": 1400,
   "gr": 4.1,
-  "hyaku": 2026
+  "hyaku": 2026,
+  "icon": "cake-slice"
  },
  {
   "hub": "sapporo",
@@ -24122,7 +24127,8 @@ window.PLACES = [
   "mapcode": "349 308 749*67",
   "mcLL": "43.42578,142.44601",
   "rv": 1300,
-  "gr": 3.9
+  "gr": 3.9,
+  "icon": "cake-slice"
  },
  {
   "hub": "furano",
@@ -29863,7 +29869,8 @@ window.PLACES = [
   "mapcode": "9 522 349*67",
   "mcLL": "43.06384,141.35169",
   "rv": 2200,
-  "gr": 4.1
+  "gr": 4.1,
+  "icon": "cake-slice"
  },
  {
   "id": 532,
@@ -30205,7 +30212,8 @@ window.PLACES = [
   "mapcode": "9 493 453*08",
   "mcLL": "43.05674,141.35553",
   "rv": 76,
-  "gr": 4.5
+  "gr": 4.5,
+  "icon": "cake-slice"
  },
  {
   "id": 541,
@@ -30602,7 +30610,8 @@ window.PLACES = [
   "mapcode": "514 283 485*71",
   "mcLL": "43.24857,141.35622",
   "rv": 110,
-  "gr": 4.1
+  "gr": 4.1,
+  "icon": "fish"
  },
  {
   "id": 551,
@@ -35996,7 +36005,8 @@ window.PLACES = [
   "mapcode": "450 059 061*85",
   "mcLL": "43.34475,142.3631",
   "rv": 110,
-  "gr": 4.9
+  "gr": 4.9,
+  "icon": "beef"
  },
  {
   "id": 677,
@@ -36829,7 +36839,8 @@ window.PLACES = [
   "mapcode": "389 010 506*03",
   "mcLL": "43.59036,142.46181",
   "rv": 130,
-  "gr": 4.5
+  "gr": 4.5,
+  "icon": "cake-slice"
  },
  {
   "id": 697,
@@ -45644,7 +45655,8 @@ window.PLACES = [
   "mcLL": "42.88932,143.18805",
   "rv": 2700,
   "gr": 4.3,
-  "hyaku": 2026
+  "hyaku": 2026,
+  "icon": "cake-slice"
  },
  {
   "id": 907,
@@ -45959,7 +45971,8 @@ window.PLACES = [
   "mapcode": "424 793 822*86",
   "mcLL": "43.22673,143.23279",
   "rv": 310,
-  "gr": 4.2
+  "gr": 4.2,
+  "icon": "cake-slice"
  },
  {
   "id": 915,
@@ -46579,7 +46592,8 @@ window.PLACES = [
   "mapcode": "398 179 554*01",
   "mcLL": "42.79923,140.74206",
   "rv": 480,
-  "gr": 4.1
+  "gr": 4.1,
+  "icon": "factory"
  },
  {
   "id": 929,

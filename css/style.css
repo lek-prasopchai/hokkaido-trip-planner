@@ -448,7 +448,7 @@ button:focus-visible, summary:focus-visible, .legmode:focus-within { outline: 2p
 .f-tgl { flex: none; gap: 6px; }
 .f-tgl[aria-expanded="true"] { border-color: var(--ice); color: var(--ice); }
 .f-panel { margin-top: 8px; padding: 14px 16px; }
-.f-sel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.f-sel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .f-sel select { width: 100%; min-width: 0; }
 .f-grid { display: grid; grid-template-columns: max-content 1fr; gap: 10px 18px; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 .f-l { font-size: .875rem; color: var(--mute); }
@@ -461,7 +461,6 @@ button:focus-visible, summary:focus-visible, .legmode:focus-within { outline: 2p
 @media (max-width: 599px) {
   .f-panel { padding: 12px; }
   .f-sel { grid-template-columns: 1fr 1fr; }
-  .f-sel select[data-f="season"] { grid-column: 1 / -1; }
   .f-grid { grid-template-columns: 1fr; gap: 6px; }
   .f-c + .f-l { margin-top: 6px; }
 }

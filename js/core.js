@@ -360,7 +360,7 @@ function sunTimes(iso, lat, lng) {
 
 const INTEREST = {
   festival: "เทศกาล/ไฟประดับ", nature: "ธรรมชาติ/วิว", flower: "ทุ่งดอกไม้", onsen: "ออนเซ็น", snow: "สกี/เล่นหิมะ",
-  food: "อาหาร/ตลาด", city: "เมือง/ช้อปปิ้ง/พิพิธภัณฑ์", culture: "วัด/ศาลเจ้า/ประวัติศาสตร์", animals: "สัตว์",
+  food: "อาหาร/ตลาด", city: "เมือง/ช้อปปิ้ง", culture: "วัด/ศาลเจ้า/พิพิธภัณฑ์/ประวัติศาสตร์", animals: "สัตว์",
 };
 const PACE = {
   chill: { name: "ชิล", start: 9.5, end: 18, maxDrive: 2, maxStops: 3 },

@@ -37,7 +37,7 @@ const FT = { eat: "ร้านอาหารทั้งหมด", hyaku: "�
 const fRow = (label, items) => `<span class="f-l">${label}</span><div class="f-c" role="group" aria-label="${label}">${items.map(([k, v]) => `<button class="chip fchip" data-ft="${k}" aria-pressed="${!!PlacesView.f[k]}">${v || FT[k]}</button>`).join("")}</div>`;
 const PlacesView = {
   M: null, lim: 30, f: { region: "", tag: "", rvOff: "", q: "", season: "trip", transit: false, free: false, inplan: false, wish: false, evening: false, eat: false, hyaku: false, sort: "rv" },
-  F0: { region: "", tag: "", rvOff: "", season: "trip", transit: false, free: false, inplan: false, wish: false, evening: false, eat: false, hyaku: false, sort: "rv" },
+  F0: { region: "", tag: "", kind: "", rvOff: "", season: "trip", transit: false, free: false, inplan: false, wish: false, evening: false, eat: false, hyaku: false, sort: "rv" },
 
   // มุมมองแผนที่ตอนนี้ (ยังไม่วาดหมุด/พับอยู่ = null → ซูมให้เห็นผลทั้งหมด)
   view() { const m = this.M?.map; return this.M?.drawn && m.getContainer().isConnected && m.getSize().x ? { c: m.getCenter(), z: m.getZoom() } : null; },
@@ -58,7 +58,8 @@ const PlacesView = {
           <div class="f-sel"><select data-f="season" aria-label="ฤดู"><option value="trip" ${f.season === "trip" ? "selected" : ""}>ช่วงทริป (${tripMonths().map((m) => MO[m - 1]).join(", ")})</option><option value="" ${!f.season ? "selected" : ""}>ทุกฤดู</option>
             ${Object.entries(SEASONS).map(([k, s]) => `<option value="${k}" ${f.season === k ? "selected" : ""}>${s.name}</option>`).join("")}</select>
           <select data-f="region" aria-label="ภูมิภาค"><option value="">ทุกภูมิภาค</option>${regions.map((r) => `<option ${r === f.region ? "selected" : ""}>${esc(r)}</option>`).join("")}</select>
-          <select data-f="tag" aria-label="ความสนใจ"><option value="">ทุกความสนใจ</option>${Object.entries(INTEREST).map(([k, v]) => `<option value="${k}" ${k === f.tag ? "selected" : ""}>${v}</option>`).join("")}</select></div>
+          <select data-f="tag" aria-label="ความสนใจ"><option value="">ทุกความสนใจ</option>${Object.entries(INTEREST).map(([k, v]) => `<option value="${k}" ${k === f.tag ? "selected" : ""}>${v}</option>`).join("")}</select>
+          <select data-f="kind" aria-label="ประเภท"><option value="">ทุกประเภท</option>${Object.entries(KINDS).map(([k, v]) => `<option value="${k}" ${k === f.kind ? "selected" : ""}>${v} (${PLACES.filter((p) => !p.gone && placeIcon(p) === k).length})</option>`).join("")}</select></div>
           <div class="f-grid"><span class="f-l">รีวิว Google</span><div class="f-c" role="group" aria-label="จำนวนรีวิว Google Maps (กดเพื่อซ่อน/แสดง)">
             ${RV_C.map((c, i) => `<button class="chip rvchip" data-rvt="${i + 1}" aria-pressed="${!f.rvOff.includes(i + 1)}"><i class="ring" style="border-color:${c}"></i>${rvLbl(i)}</button>`).reverse().join("")}</div>
           ${fRow("ร้านอาหาร", [["eat", `ทั้งหมด (+${PLACES.filter(isEatery).length})`], ["hyaku", `เฉพาะ 百名店 (${PLACES.filter((p) => p.hyaku).length})`]])}
@@ -67,7 +68,7 @@ const PlacesView = {
           <div class="f-foot"><button class="linkbtn" data-freset ${nOn ? "" : "hidden"}>ล้างตัวกรองทั้งหมด</button><span class="spacer"></span><button class="btn primary small" data-ftgl>เสร็จ</button></div></div>
         <div class="f-active">${this.pills()}</div></div>
       <aside class="split-side"><details class="card mapbox fold-card" ${foldAttr("pmap")} id="pMapCard"><summary><h2>${I("map")} แผนที่</h2></summary><div class="map" id="placesMap"></div>
-      <div class="map-legend">${Object.entries(TAG_ICON).map(([k, v]) => `<span>${I(v)} ${INTEREST[k]}</span>`).join("")}
+      <div class="map-legend">${kindLegend()}
         ${RV_C.map((c, i) => `<span><i class="ring" style="border-color:${c}"></i>รีวิว ${rvLbl(i)}</span>`).reverse().join("")}
         <span><i class="ring" style="border-color:${WISH_C}"></i>อยากไป</span><span><i class="ring" style="border-color:#2f8a57"></i>อยู่ในแผนแล้ว</span>
         <small class="mute legend-note">★ คะแนนและจำนวนรีวิวจาก Google Maps (ปัดเลข ดึงไว้ พ.ย. 2026)</small></div></details></aside>
@@ -83,6 +84,7 @@ const PlacesView = {
     if (f.season !== this.F0.season) L.push(["season", f.season ? SEASONS[f.season].name : "ทุกฤดู"]);
     if (f.region) L.push(["region", esc(f.region)]);
     if (f.tag) L.push(["tag", INTEREST[f.tag]]);
+    if (f.kind) L.push(["kind", KINDS[f.kind]]);
     if (f.rvOff) L.push(["rvOff", "ซ่อนรีวิว " + [...f.rvOff].sort().reverse().map((t) => rvLbl(t - 1)).join(", ")]);
     for (const k of Object.keys(FT)) if (f[k]) L.push([k, FT[k]]);
     return L.map(([k, v]) => `<button class="chip f-pill" data-fclear="${k}" title="ล้างตัวกรองนี้">${v} ${I("x")}</button>`).join("");
@@ -93,11 +95,11 @@ const PlacesView = {
     const ms = f.season === "trip" ? tripMonths() : f.season ? SEASONS[f.season].m : null;
     const bases = S.plan ? [...new Set(S.plan.bases)].map((b) => point(b)) : [HUB.sapporo];
     const near = (p) => Math.min(...bases.map((b) => km(b, p)));
-    return PLACES.filter((p) => !p.gone && (!f.region || p.region === f.region) && (!f.tag || p.tags.includes(f.tag)) && !f.rvOff.includes(rvTier(p))
+    return PLACES.filter((p) => !p.gone && (!f.region || p.region === f.region) && (!f.tag || p.tags.includes(f.tag)) && (!f.kind || placeIcon(p) === f.kind) && !f.rvOff.includes(rvTier(p))
       && (!q || [p.name, p.area, p.ja, p.en, p.type, p.highlight, p.kw].join(" ").toLowerCase().includes(q))
       && (!ms || ms.some((m) => monthsOf(p).includes(m)))
       && (!f.transit || ["ok", "limited", "tour"].includes(access(p))) && (!f.free || !p.feeYen) && (!f.inplan || plan[p.id]) && (!f.wish || S.plan?.wish.includes(p.id)) && (!f.evening || p.evening) && (!f.hyaku || p.hyaku)
-      && (f.eat || !isEatery(p) || q || f.tag === "food" || plan[p.id] || S.plan?.wish.includes(p.id))) // ร้านอาหารซ่อนไว้ก่อน (เยอะมาก) ค้นชื่อ/เลือกความสนใจอาหาร/อยู่ในแผนแล้วยังเห็น
+      && (f.eat || !isEatery(p) || q || f.tag === "food" || f.kind || plan[p.id] || S.plan?.wish.includes(p.id))) // ร้านอาหารซ่อนไว้ก่อน (เยอะมาก) ค้นชื่อ/เลือกความสนใจอาหาร/เลือกประเภท/อยู่ในแผนแล้วยังเห็น
       .sort((a, b) => f.sort === "near" ? near(a) - near(b) : (b.rv || 0) - (a.rv || 0) || a.id - b.id);
   },
 

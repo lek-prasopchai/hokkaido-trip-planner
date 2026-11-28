@@ -10,15 +10,40 @@ const TILE_SOURCES = { // ตัวแรก = ค่าเริ่มต้น
   "แผนที่ญี่ปุ่น (ป้ายญี่ปุ่น)": ["https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png", '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'],
 };
 const TAG_ICON = { festival: "party-popper", nature: "mountain-snow", flower: "flower", onsen: "bath", snow: "snowflake", food: "soup", city: "building-2", culture: "landmark", animals: "paw-print" };
-// แท็กหยาบเกินสำหรับไอคอน (ร้านแก้วเป็น culture, คาเฟ่เป็น food) เลยดู type ประกอบ
+// ประเภทตามไอคอน (ละเอียดกว่าแท็ก) ใช้ทั้งหมุด คำอธิบายแผนที่ และตัวกรอง "ประเภท" — ลำดับนี้คือลำดับที่แสดง
+const KINDS = {
+  "party-popper": "เทศกาล/ไฟประดับ", "mountain-snow": "ธรรมชาติ/จุดชมวิว", ship: "ล่องเรือ", flower: "ทุ่งดอกไม้/สวนดอกไม้",
+  bath: "ออนเซ็น", "cable-car": "ลานสกี", snowflake: "เล่นหิมะ/กิจกรรมหน้าหนาว", "paw-print": "สัตว์/อควาเรียม",
+  torii: "ศาลเจ้า/วัด", landmark: "พิพิธภัณฑ์/ประวัติศาสตร์", "building-2": "เมือง/ตึก/สวนสนุก",
+  store: "ช้อปปิ้ง/ตลาด/ของฝาก", palette: "งานฝีมือ/ลองทำเอง",
+  soup: "ราเมน/แกงกะหรี่", fish: "ซูชิ/ซีฟู้ด", beef: "ปิ้งย่าง/เนื้อ/ไก่", utensils: "ร้านอาหารอื่น ๆ",
+  coffee: "คาเฟ่", "cake-slice": "ขนม/ไอศกรีม/เบเกอรี่", beer: "บาร์/เบียร์", wine: "ไวน์",
+  factory: "โรงงาน/โรงกลั่น", tractor: "ฟาร์ม/เก็บผลไม้",
+};
+const FOOD_RE = [ // ดูจากชื่อ ไล่ตามลำดับ อันแรกที่ตรงชนะ (ราเมนกุ้ง = ราเมน)
+  ["soup", /ราเม|Ramen|แกงกะหรี่|ซุปแกง|Curry/i],
+  ["fish", /ซูชิ|Sushi|ซีฟู้ด|Kaisen|ปู|Kani|หอยเม่น|Uni\b|ปลา|อิคุระ|หอย|กุ้ง|Ebi|ซาชิมิ|Sashimi|อาหารทะเล|Fisherman|โรบาตะ|Robata/i],
+  ["beef", /จิงกิสข่าน|Jingisukan|ยากินิกุ|Yakiniku|สเต๊ก|Steak|ลิ้นวัว|Gyutan|ฮอร์โมน|สุกียากิ|Sukiyaki|ชาบู|เนื้อ|วัว|วากิว|Wagyu|หมู(?!่บ้าน)|Butadon|ทงคัตสึ|ไก่|ยากิโทริ|Yakitori|ซังกิ|Zangi|ไส้กรอก|Sausage/i],
+];
+const SWEET_RE = /ขนม|เค้ก|ไอศกรีม|Ice|เจลาโต้|Gelat|ซอฟต์ครีม|พาร์เฟต์|Parfait|ดังโงะ|ชูครีม|ทาร์ต|Patisserie|ปาติสเซอรี|บาวม์คูเฮน|ไดฟุกุ|โมนากะ|โดรายากิ|ลูกอม|มันหวาน|คาสเตลลา|Castella|ร็อกกะเต|ร็อกกาเต|LeTAO|เลอเตา|เบเกอรี่|Bakery|ขนมปัง|Kitakaro|คิตากาโร|Kinotoya|ริวเก็ตสึ/i;
 function placeIcon(p) {
   if (p.icon) return p.icon;
-  const t = p.type || "", k = p.tags[0];
-  if (/^(ช้อปปิ้ง|ตลาด)/.test(t) && k !== "festival") return "store";
-  if (k === "food") return /คาเฟ่/.test(t) ? "coffee" : /^โรงงาน/.test(t) ? "factory" : /^ฟาร์ม/.test(t) ? "tractor" : "soup";
+  const t = p.type || "", k = p.tags[0], nm = p.name + " " + (p.en || "");
+  if (k === "festival") return "party-popper";
+  if (/ทำของ/.test(t)) return "palette";
+  if (/^(ช้อปปิ้ง|ตลาด)/.test(t)) return "store";
+  if (/^(ศาลเจ้า|วัด)/.test(t)) return "torii";
+  if (/^ล่องเรือ/.test(t) && k !== "animals") return "ship";
+  if (k === "food") {
+    if (/^โรงงาน/.test(t)) return "factory";
+    if (/^ฟาร์ม/.test(t)) return "tractor";
+    if (/คาเฟ่/.test(t)) return SWEET_RE.test(nm) ? "cake-slice" : "coffee";
+    return (FOOD_RE.find(([, re]) => re.test(nm)) || ["utensils"])[0];
+  }
   if (k === "snow") return /^สกี/.test(t) ? "cable-car" : "snowflake";
   return TAG_ICON[k] || "map-pin";
 }
+const kindLegend = () => Object.entries(KINDS).map(([ic, v]) => `<span>${I(ic)} ${v}</span>`).join("");
 const MAPS = []; // แผนที่ทุกอันในหน้า ใช้ปรับขนาดใหม่เมื่อเปิดหน้านั้น
 
 function makeMap(el, { small = false } = {}) {

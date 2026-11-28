@@ -204,7 +204,8 @@ const PlanView = {
         <div id="planMapHost"></div>
         <div class="map-legend"><span><span class="pin num" style="--c:#2c6e9b;display:inline-grid;margin:0;width:18px;height:18px;font-size:10px">1</span> ลำดับในวันนั้น</span>
           <span><i style="background:#2c6e9b"></i>ขับรถ</span><span><i style="background:repeating-linear-gradient(90deg,#2c6e9b 0 3px,transparent 3px 8px)"></i>รถไฟ/บัส</span>
-          <span>${I("moon")} หลังเช็กอิน</span><span>${I("hotel")} ที่พัก</span></div></details></aside>
+          <span>${I("moon")} หลังเช็กอิน</span><span>${I("hotel")} ที่พัก</span><span><span class="pin emo near" style="--c:#8a96a3;display:inline-grid;margin:0;width:18px;height:18px">${I("map-pin")}</span> ยังไม่อยู่ในแผน (ใกล้เส้นทาง)</span></div>
+        <details class="kind-legend"><summary class="mute small">ไอคอนแต่ละประเภท</summary><div class="map-legend">${kindLegend()}</div></details></details></aside>
       <div class="split-main">${this.wishCard()}
       ${evals.map((e) => this.dayCard(e)).join("")}</div></div>
       ${this.undoBtn()}`;
