@@ -50,7 +50,17 @@ const CHROME = process.env.LOCALAPPDATA + "/ms-playwright/" + fs.readdirSync(pro
         ll: m ? [+(+m[1]).toFixed(5), +(+m[2]).toFixed(5)] : null,
       };
     });
-    // บางร้านซ่อนเวลาไว้หลังปุ่ม "詳しい営業時間を見る" แผงนั้นมีหลายตาราง หยิบผิดง่าย = เว้นว่าง (ตรวจเวลาเปิดเอง)
+    // บางร้านซ่อนเวลาไว้หลัง "詳しい営業時間を見る": กดที่ข้อความ (ไม่ใช่ [aria-label] ซึ่งเคยพาไปหน้าที่อื่น)
+    // แผงที่เปิดมีหลายตาราง ตารางแรก = เวลาร้าน (ที่เหลือ = สั่งกลับบ้าน ฯลฯ) • ถ้าชื่อหน้าเปลี่ยน = ไม่ใช่ร้านเดิม ทิ้ง
+    if (r && !r.hours && (await page.getByText("詳しい営業時間を見る").count())) {
+      await page.getByText("詳しい営業時間を見る").first().click().catch(() => {});
+      await page.waitForSelector("table tr td", { timeout: 6000 }).catch(() => {});
+      await page.waitForTimeout(1000);
+      const t = await page.evaluate((name) => document.title.includes(name) ? [...(document.querySelector("table")?.querySelectorAll("tr") || [])]
+        .map((tr) => [...tr.querySelectorAll("td")].map((td) => td.innerText.trim().replace(/\s+/g, "、")))
+        .filter((c) => c.length >= 2 && /^.曜日/.test(c[0])).map(([d, h]) => `${d}、${h}`).join(" | ") : "", r.gname);
+      if (t.split(" | ").length === 7) r.hours = t;
+    }
     done[s.tabelog] = { q, ...(r || { gname: null }) };
     console.log(s.tabelog, q, "→", r ? `${r.gname} n=${r.n} g=${r.g} ${r.ll}` : "NONE");
     fs.writeFileSync(OUT, JSON.stringify(done, null, 1));
